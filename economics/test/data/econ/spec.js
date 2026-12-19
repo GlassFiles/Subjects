@@ -1,4 +1,4 @@
-// Rep Max topic map, made by build_site.py from the library's spec.json. Do not edit here.
+
 RM.setSpec({
  "micro": {
   "name": "Microeconomics",
