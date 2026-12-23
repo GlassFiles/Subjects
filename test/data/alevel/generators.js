@@ -1,10 +1,4 @@
 
-
-
-
-
- 
-
 RM.gen({
   id: "g-cs-den2bin", s: "cs", t: "1.4.1", lv: 1,
   make(r) {
@@ -14,9 +8,9 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const n = ri(20, 250), ans = b8(n);
       const ds = pick3(ans, [
-        ans.split("").reverse().join(""),   
-        n.toString(2).padEnd(8, "0"),       
-        b8(n ^ (1 << ri(0, 7))),            
+        ans.split("").reverse().join(""),
+        n.toString(2).padEnd(8, "0"),
+        b8(n ^ (1 << ri(0, 7))),
         b8(n ^ (1 << ri(0, 7)))
       ]);
       if (!ds) continue;
@@ -31,7 +25,6 @@ RM.gen({
     throw new Error("g-cs-den2bin: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-bin2den", s: "cs", t: "1.4.1", lv: 1,
   make(r) {
@@ -44,10 +37,10 @@ RM.gen({
       if (on.length < 3) continue;
       const ans = String(n);
       const ds = pick3(ans, [
-        String(parseInt(b8(n).split("").reverse().join(""), 2)), 
-        String(n - on[ri(0, on.length - 1)]),                     
-        String(n + off[ri(0, off.length - 1)]),                   
-        String(2 * n)                                             
+        String(parseInt(b8(n).split("").reverse().join(""), 2)),
+        String(n - on[ri(0, on.length - 1)]),
+        String(n + off[ri(0, off.length - 1)]),
+        String(2 * n)
       ]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
@@ -60,7 +53,6 @@ RM.gen({
     throw new Error("g-cs-bin2den: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-den2hex", s: "cs", t: "1.4.1", lv: 1,
   make(r) {
@@ -70,9 +62,9 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const n = ri(26, 255), hi = n >> 4, lo = n & 15, ans = hx(n);
       const ds = pick3(ans, [
-        H[lo] + H[hi],                                                          
-        lo >= 10 ? H[hi] + H[lo - 1] : (hi >= 10 ? H[hi - 1] + H[lo] : null),   
-        hx(n + 16 <= 255 ? n + 16 : n - 16),                                    
+        H[lo] + H[hi],
+        lo >= 10 ? H[hi] + H[lo - 1] : (hi >= 10 ? H[hi - 1] + H[lo] : null),
+        hx(n + 16 <= 255 ? n + 16 : n - 16),
         H[hi] + H[(lo + 1) % 16]
       ]);
       if (!ds) continue;
@@ -87,7 +79,6 @@ RM.gen({
     throw new Error("g-cs-den2hex: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-hex2den", s: "cs", t: "1.4.1", lv: 1,
   make(r) {
@@ -97,9 +88,9 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const n = ri(26, 255), hi = n >> 4, lo = n & 15, ans = String(n);
       const ds = pick3(ans, [
-        String(lo * 16 + hi),                                                         
-        String(hi * 10 + lo),                                                         
-        lo >= 10 && lo < 15 ? String(n + 1) : (hi >= 10 && hi < 15 ? String(n + 16) : null), 
+        String(lo * 16 + hi),
+        String(hi * 10 + lo),
+        lo >= 10 && lo < 15 ? String(n + 1) : (hi >= 10 && hi < 15 ? String(n + 16) : null),
         String(n + 16 <= 255 ? n + 16 : n - 16)
       ]);
       if (!ds) continue;
@@ -114,7 +105,6 @@ RM.gen({
     throw new Error("g-cs-hex2den: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-hex2bin", s: "cs", t: "1.4.1", lv: 1,
   make(r) {
@@ -127,10 +117,10 @@ RM.gen({
       if (hi === lo) continue;
       const ans = nib(hi) + nib(lo);
       const ds = pick3(ans, [
-        nib(lo) + nib(hi),                                                                       
-        rv(nib(hi)) + rv(nib(lo)),                                                               
-        lo >= 10 && lo < 15 ? nib(hi) + nib(lo + 1) : (hi >= 10 && hi < 15 ? nib(hi + 1) + nib(lo) : null), 
-        nib(hi) + nib(lo ^ (1 << ri(0, 3)))                                                      
+        nib(lo) + nib(hi),
+        rv(nib(hi)) + rv(nib(lo)),
+        lo >= 10 && lo < 15 ? nib(hi) + nib(lo + 1) : (hi >= 10 && hi < 15 ? nib(hi + 1) + nib(lo) : null),
+        nib(hi) + nib(lo ^ (1 << ri(0, 3)))
       ]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
@@ -143,7 +133,6 @@ RM.gen({
     throw new Error("g-cs-hex2bin: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-neg2tc", s: "cs", t: "1.4.1", lv: 2,
   make(r) {
@@ -152,7 +141,7 @@ RM.gen({
     const b8 = n => n.toString(2).padStart(8, "0");
     for (let k = 0; k < 500; k++) {
       const m = ri(2, 127), ans = b8(256 - m);
-      const ds = pick3(ans, [b8(128 + m), b8(255 - m), b8(m)]); 
+      const ds = pick3(ans, [b8(128 + m), b8(255 - m), b8(m)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       return {
@@ -164,7 +153,6 @@ RM.gen({
     throw new Error("g-cs-neg2tc: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-tc2den", s: "cs", t: "1.4.1", lv: 2,
   make(r) {
@@ -173,7 +161,7 @@ RM.gen({
     const b8 = n => n.toString(2).padStart(8, "0");
     for (let k = 0; k < 500; k++) {
       const n = ri(129, 254), ans = String(n - 256);
-      const ds = pick3(ans, [String(n), String(128 - n), String(n - 255)]); 
+      const ds = pick3(ans, [String(n), String(128 - n), String(n - 255)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       return {
@@ -185,7 +173,6 @@ RM.gen({
     throw new Error("g-cs-tc2den: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-binadd", s: "cs", t: "1.4.1", lv: 2,
   make(r) {
@@ -198,7 +185,7 @@ RM.gen({
       const res = b8(s & 255), xr = b8(A ^ B), f = v => (v ? "overflow" : "no overflow");
       if (res === xr) continue;
       const ans = `${res}, ${f(want)}`;
-      const ds = [`${res}, ${f(!want)}`, `${xr}, ${f(want)}`, `${xr}, ${f(!want)}`]; 
+      const ds = [`${res}, ${f(!want)}`, `${xr}, ${f(want)}`, `${xr}, ${f(!want)}`];
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       return {
         q: `Add the 8-bit unsigned binary numbers ${b8(A)} and ${b8(B)}. What is the 8-bit result, and does overflow occur?`, o, a,
@@ -211,7 +198,6 @@ RM.gen({
     throw new Error("g-cs-binadd: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-shift", s: "cs", t: "1.4.1", lv: 2,
   make(r) {
@@ -223,7 +209,7 @@ RM.gen({
       const dir = r() < 0.5 ? "L" : "R", sh = ri(1, 3), f = 2 ** sh, pl = sh > 1 ? "places" : "place";
       let n, res, pool, x;
       if (dir === "L") {
-        n = ri(3, (256 >> (sh + 1)) - 1);        
+        n = ri(3, (256 >> (sh + 1)) - 1);
         if (ones(n) < 2) continue;
         res = n << sh;
         pool = [n >> sh, n << (sh + 1), sh > 1 ? n << (sh - 1) : ((n << sh) | (f - 1)) & 255];
@@ -248,7 +234,6 @@ RM.gen({
     throw new Error("g-cs-shift: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-bitwise", s: "cs", t: "1.4.1", lv: 2,
   make(r) {
@@ -273,17 +258,15 @@ RM.gen({
     throw new Error("g-cs-bitwise: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-binsearch", s: "cs", t: "2.3.1", lv: 2,
   make(r) {
     const ri = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
     const pick3 = (ans, pool) => { const o = []; for (const d of pool) if (d != null && d !== ans && o.indexOf(d) < 0) o.push(d); return o.length >= 3 ? o.slice(0, 3) : null; };
     for (let k = 0; k < 500; k++) {
-      
       const n = r() < 0.5 ? [1, 2, 3, 5, 6, 8][ri(0, 5)] * 10 ** ri(1, 4) : ri(10, 5000);
       if ((n & (n - 1)) === 0) continue;
-      let c = 0; while (2 ** c <= n) c++;        
+      let c = 0; while (2 ** c <= n) c++;
       const N = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
       const ans = String(c), ds = pick3(ans, [String(c - 1), String(c + 1), String(r() < 0.5 ? n : Math.ceil(n / 2))]);
       if (!ds) continue;
@@ -297,7 +280,6 @@ RM.gen({
     throw new Error("g-cs-binsearch: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-boolrow", s: "cs", t: "1.4.3", lv: 1,
   make(r) {
@@ -308,7 +290,6 @@ RM.gen({
       AND(N(XOR("A", "B")), "C"), AND(OR(N("A"), "B"), "C"), N(AND(OR("A", "B"), "C")), OR(AND("A", "B"), AND(N("A"), "C")),
       AND(OR("A", N("C")), "B"), XOR("A", OR("B", "C"))];
     const ev = (e, v) => typeof e === "string" ? v[e] : e[0] === "NOT" ? 1 - ev(e[1], v) : e[0] === "AND" ? ev(e[1], v) & ev(e[2], v) : e[0] === "OR" ? ev(e[1], v) | ev(e[2], v) : ev(e[1], v) ^ ev(e[2], v);
-    
     const pr = (e, top) => { if (typeof e === "string") return e; if (e[0] === "NOT") return "NOT " + (typeof e[1] === "string" ? e[1] : "(" + pr(e[1], true) + ")"); const s = pr(e[1], false) + " " + e[0] + " " + pr(e[2], false); return top ? s : "(" + s + ")"; };
     const steps = (e, v, out) => { if (typeof e === "string") return out; if (e[0] === "NOT") steps(e[1], v, out); else { steps(e[1], v, out); steps(e[2], v, out); } out.push(pr(e, true) + " = " + ev(e, v)); return out; };
     const why = (e, v, nm) => { const s = e[0] === "NOT" ? steps(e[1], v, []) : steps(e[2], v, steps(e[1], v, [])); const last = e[0] === "NOT" ? `NOT ${ev(e[1], v)}` : `${ev(e[1], v)} ${e[0]} ${ev(e[2], v)}`; return (s.length ? s.join(", ") + ", so " : "") + `${nm} = ${last} = ${ev(e, v)}`; };
@@ -332,7 +313,6 @@ RM.gen({
     throw new Error("g-cs-boolrow: no valid question");
   }
 });
-
 RM.gen({
   id: "g-cs-boolpair", s: "cs", t: "1.4.3", lv: 2,
   make(r) {
@@ -361,9 +341,6 @@ RM.gen({
     };
   }
 });
-
- 
-
 RM.gen({
   id: "g-ma-fracindex", s: "maths", t: "p1-01", lv: 1,
   make(r) {
@@ -376,8 +353,8 @@ RM.gen({
       if (g(m, n) !== 1 || c ** m > 256) continue;
       const neg = r() < 0.35, val = c ** m, ans = neg ? fr(1, val) : `${val}`;
       const ds = pick3(ans, neg
-        ? [`${val}`, `-${val}`, fr(1, c * m), fr(-1, val)]                                   
-        : [`${c * m}`, fr(b * m, n), fr(1, val), m > 1 ? `${c}` : `${b}`]);                  
+        ? [`${val}`, `-${val}`, fr(1, c * m), fr(-1, val)]
+        : [`${c * m}`, fr(b * m, n), fr(1, val), m > 1 ? `${c}` : `${b}`]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       const root = n === 2 ? `\\sqrt{${b}}` : `\\sqrt[${n}]{${b}}`, base = `${b}^{\\frac{${m}}{${n}}}`;
@@ -393,7 +370,6 @@ RM.gen({
     throw new Error("g-ma-fracindex: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-indexlaws", s: "maths", t: "p1-01", lv: 1,
   make(r) {
@@ -405,7 +381,7 @@ RM.gen({
       const pw = z => (z === 0 ? "1" : z === 1 ? v : `${v}^{${z}}`);
       const ans = pw(e);
       const ds = pick3(ans, [m + n + d, m * n - d, n < 0 ? m - n - d : null, (m * n) % d === 0 ? m * n / d : null, m + n]
-        .map(z => (z == null ? null : pw(z))));            
+        .map(z => (z == null ? null : pw(z))));
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       return {
@@ -417,7 +393,6 @@ RM.gen({
     throw new Error("g-ma-indexlaws: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-surds", s: "maths", t: "p1-01", lv: 2,
   make(r) {
@@ -433,7 +408,7 @@ RM.gen({
       const P = a1 * a1 * b, Q = c1 * c1 * b;
       if (P > 200 || Q > 200) continue;
       const ans = sf(plus ? a1 + c1 : a1 - c1, b), w = sq(plus ? P + Q : P - Q);
-      const ds = pick3(ans, [sf(w[0], w[1]), sf(a1 * c1, b), sf(plus ? a1 * a1 + c1 * c1 : a1 * a1 - c1 * c1, b)]); 
+      const ds = pick3(ans, [sf(w[0], w[1]), sf(a1 * c1, b), sf(plus ? a1 * a1 + c1 * c1 : a1 * a1 - c1 * c1, b)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       return {
@@ -445,7 +420,6 @@ RM.gen({
     throw new Error("g-ma-surds: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-discrim", s: "maths", t: "p1-02", lv: 1,
   make(r) {
@@ -463,7 +437,7 @@ RM.gen({
       if ((type === 0 && D <= 0) || (type === 2 && D >= 0)) continue;
       const ans = opt(D);
       const ds = pick3(ans, [b * b + 4 * a * c, b * b - 2 * a * c, b !== 0 ? -b * b - 4 * a * c : null, b - 4 * a * c, 4 * a * c - b * b]
-        .map(z => (z == null ? null : opt(z))));       
+        .map(z => (z == null ? null : opt(z))));
       if (!ds) continue;
       const a0 = ri(0, 3), o = ds.slice(); o.splice(a0, 0, ans);
       return {
@@ -475,7 +449,6 @@ RM.gen({
     throw new Error("g-ma-discrim: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-turnpt", s: "maths", t: "p1-02", lv: 2,
   make(r) {
@@ -486,7 +459,7 @@ RM.gen({
       const h = ri(-6, 6), c = ri(-9, 15);
       if (h === 0) continue;
       const q0 = c - h * h, pt = (x, y) => `$(${x}, ${y})$`;
-      const ans = pt(-h, q0), ds = [pt(h, q0), pt(-h, c + h * h), pt(h, c + h * h)]; 
+      const ans = pt(-h, q0), ds = [pt(h, q0), pt(-h, c + h * h), pt(h, c + h * h)];
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       const br = `(x${h > 0 ? "+" : "-"}${Math.abs(h)})^2`;
       return {
@@ -498,7 +471,6 @@ RM.gen({
     throw new Error("g-ma-turnpt: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-simeq", s: "maths", t: "p1-03", lv: 2,
   make(r) {
@@ -517,8 +489,8 @@ RM.gen({
       const g1 = g(a1, b1), g2 = g(a2, b2), s1 = r() < 0.5 ? 1 : -1, s2 = r() < 0.5 ? 1 : -1;
       const sol = (u, w) => `$x=${u},\\ y=${w}$`, ans = sol(x, y);
       const ds = pick3(ans, [
-        sol(x + s1 * b1 / g1, y - s1 * a1 / g1),   
-        sol(x + s2 * b2 / g2, y - s2 * a2 / g2),   
+        sol(x + s1 * b1 / g1, y - s1 * a1 / g1),
+        sol(x + s2 * b2 / g2, y - s2 * a2 / g2),
         sol(y, x), sol(-x, -y)
       ]);
       if (!ds) continue;
@@ -532,7 +504,6 @@ RM.gen({
     throw new Error("g-ma-simeq: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-gradient", s: "maths", t: "p1-05", lv: 1,
   make(r) {
@@ -544,7 +515,7 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const x1 = ri(-5, 8), y1 = ri(-5, 8), x2 = ri(-5, 8), y2 = ri(-5, 8), dx = x2 - x1, dy = y2 - y1;
       if (dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy)) continue;
-      const ans = fr(dy, dx), ds = pick3(ans, [fr(-dy, dx), fr(dx, dy), fr(-dx, dy)]); 
+      const ans = fr(dy, dx), ds = pick3(ans, [fr(-dy, dx), fr(dx, dy), fr(-dx, dy)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       const raw = `\\frac{${dy}}{${dx}}`;
@@ -557,7 +528,6 @@ RM.gen({
     throw new Error("g-ma-gradient: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-perpline", s: "maths", t: "p1-05", lv: 2,
   make(r) {
@@ -568,12 +538,11 @@ RM.gen({
     const sg = (k, s, first) => (k === 0 ? "" : (k < 0 ? "-" : first ? "" : "+") + (Math.abs(k) === 1 && s ? "" : Math.abs(k)) + s);
     const GR = [[2, 1], [3, 1], [4, 1], [5, 1], [1, 2], [1, 3], [1, 4], [2, 3], [3, 2], [3, 4], [4, 3], [2, 5], [5, 2]];
     for (let k = 0; k < 500; k++) {
-      const G = GR[ri(0, GR.length - 1)], mu = G[0] * (r() < 0.5 ? -1 : 1), mv = G[1];    
+      const G = GR[ri(0, GR.length - 1)], mu = G[0] * (r() < 0.5 ? -1 : 1), mv = G[1];
       const k0 = ri(-6, 7), x0 = ri(-4, 6), y0 = ri(-5, 6);
-      
       const line = (p, q) => { let A = p, B = -q, C = q * y0 - p * x0; if (A < 0) { A = -A; B = -B; C = -C; } const h = g(g(A, B), C) || 1; A /= h; B /= h; C /= h; return sg(A, "x", true) + sg(B, "y", false) + sg(C, "", false) + "=0"; };
       const ans = line(-mv, mu);
-      const ds = pick3(ans, [line(mu, mv), line(mv, mu), line(-mu, mv)]); 
+      const ds = pick3(ans, [line(mu, mv), line(mv, mu), line(-mu, mv)]);
       if (!ds) continue;
       let given;
       if (r() < 0.5) given = `y=${fr(mu, mv)}x${sg(k0, "", false)}`;
@@ -588,7 +557,6 @@ RM.gen({
     throw new Error("g-ma-perpline: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-mean", s: "maths", t: "s1-02", lv: 1,
   make(r) {
@@ -602,7 +570,7 @@ RM.gen({
       const M = S / n, sd = d.slice().sort((p, q) => p - q);
       const med = n % 2 ? sd[(n - 1) / 2] : (sd[n / 2 - 1] + sd[n / 2]) / 2, mid = (sd[0] + sd[n - 1]) / 2;
       const f = v => `$${Math.round(v * 10) / 10}$`, ans = f(M);
-      const ds = pick3(ans, [f(med), f(mid), f(S / (n - 1)), f(S / (n + 1))]); 
+      const ds = pick3(ans, [f(med), f(mid), f(S / (n - 1)), f(S / (n + 1))]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       return {
@@ -614,7 +582,6 @@ RM.gen({
     throw new Error("g-ma-mean: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-mediqr", s: "maths", t: "s1-02", lv: 2,
   make(r) {
@@ -622,7 +589,6 @@ RM.gen({
     const pick3 = (ans, pool) => { const o = []; for (const d of pool) if (d != null && d !== ans && o.indexOf(d) < 0) o.push(d); return o.length >= 3 ? o.slice(0, 3) : null; };
     const ord = k => k + (k === 1 ? "st" : k === 2 ? "nd" : k === 3 ? "rd" : "th");
     for (let k = 0; k < 500; k++) {
-      
       const n = r() < 0.5 ? 7 : 11, d = [];
       while (d.length < n) { const v = ri(1, 60); if (d.indexOf(v) < 0) d.push(v); }
       d.sort((p, q) => p - q);
@@ -630,7 +596,7 @@ RM.gen({
       const M = at(im), Q1 = at(i1), Q3 = at(i3), I = Q3 - Q1, R = d[n - 1] - d[0];
       const Mn = at(im - 1), Ib = at(Math.floor(3 * n / 4)) - at(Math.floor(n / 4));
       const opt = (m, i) => `Median $${m}$, IQR $${i}$`, ans = opt(M, I);
-      const ds = pick3(ans, [opt(M, R), opt(Mn, I), opt(M, Ib), opt(Mn, R)]); 
+      const ds = pick3(ans, [opt(M, R), opt(Mn, I), opt(M, Ib), opt(Mn, R)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       return {
@@ -642,7 +608,6 @@ RM.gen({
     throw new Error("g-ma-mediqr: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-suvat-v", s: "maths", t: "m1-09", lv: 1,
   make(r) {
@@ -650,7 +615,7 @@ RM.gen({
     const pick3 = (ans, pool) => { const o = []; for (const d of pool) if (d != null && d !== ans && o.indexOf(d) < 0) o.push(d); return o.length >= 3 ? o.slice(0, 3) : null; };
     const U = "\\text{ m s}^{-1}", A2 = "\\text{ m s}^{-2}", nf = v => `${Math.round(v * 1000) / 1000}`;
     for (let k = 0; k < 2000; k++) {
-      if (r() < 0.6) {           
+      if (r() < 0.6) {
         const u = ri(2, 20), t = ri(2, 10), dec = r() < 0.4, aa = dec ? ri(1, 5) : ri(1, 6), v = u + (dec ? -aa : aa) * t;
         if (v < 0) continue;
         const pool = dec ? [u + aa * t, aa * t, u - aa, u * t - aa] : [aa * t, aa + u * t, u + aa, u - aa * t];
@@ -667,7 +632,6 @@ RM.gen({
           p: { form: "v", u, a: aa, t }
         };
       }
-      
       const t = [2, 4, 5, 8, 10][ri(0, 4)], dec = r() < 0.35, aa = t % 2 ? ri(1, 6) : ri(1, 12) / 2;
       const u = dec ? ri(12, 30) : ri(0, 15), acc = dec ? -aa : aa, v = u + acc * t;
       if (v < 0 || v === u) continue;
@@ -684,7 +648,6 @@ RM.gen({
     throw new Error("g-ma-suvat-v: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-suvat-s", s: "maths", t: "m1-09", lv: 2,
   make(r) {
@@ -696,10 +659,10 @@ RM.gen({
       const u = ri(1, 12), t = ri(2, 8), dec = r() < 0.4, aa = ri(1, 6);
       if ((aa * t * t) % 2) continue;
       const acc = dec ? -aa : aa;
-      if (dec && u + acc * t < 0) continue;        
+      if (dec && u + acc * t < 0) continue;
       const half = acc * t * t / 2, s = u * t + half;
       const fm = z => `$${z}\\text{ m}$`, ans = fm(s);
-      const ds = pick3(ans, [u * t + 2 * half, half, u * t - half, u * t].map(z => (z > 0 ? fm(z) : null))); 
+      const ds = pick3(ans, [u * t + 2 * half, half, u * t - half, u * t].map(z => (z > 0 ? fm(z) : null)));
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       return {
@@ -714,7 +677,6 @@ RM.gen({
     throw new Error("g-ma-suvat-s: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-cubicgrad", s: "maths", t: "p1-12", lv: 2,
   make(r) {
@@ -727,7 +689,7 @@ RM.gen({
       if (x0 === 0 || d === 0) continue;
       const G = 3 * a * x0 * x0 + 2 * b * x0 + c, Y = a * x0 ** 3 + b * x0 * x0 + c * x0 + d;
       const ans = `${G}`;
-      const ds = pick3(ans, [Y, a * x0 * x0 + b * x0 + c, G + d, 3 * a * x0 ** 3 + 2 * b * x0 * x0 + c * x0].map(String)); 
+      const ds = pick3(ans, [Y, a * x0 * x0 + b * x0 + c, G + d, 3 * a * x0 ** 3 + 2 * b * x0 * x0 + c * x0].map(String));
       if (!ds) continue;
       const a0 = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a0, 0, `$${ans}$`);
       return {
@@ -739,7 +701,6 @@ RM.gen({
     throw new Error("g-ma-cubicgrad: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ma-defint", s: "maths", t: "p1-13", lv: 2,
   make(r) {
@@ -756,10 +717,10 @@ RM.gen({
       const a = nice ? [3, 6, -3][ri(0, 2)] : [1, 2, -1, 4][ri(0, 3)], b = nice ? 2 * ri(-3, 3) : ri(-5, 5), c = ri(-5, 6);
       const m = [-2, -1, 1, 2][ri(0, 3)], n = m + ri(1, 3);
       if (n > 4) continue;
-      const F6 = x => 2 * a * x ** 3 + 3 * b * x * x + 6 * c * x;     
+      const F6 = x => 2 * a * x ** 3 + 3 * b * x * x + 6 * c * x;
       const G = x => a * x ** 3 + b * x * x + c * x, f = x => a * x * x + b * x + c;
       const I6 = F6(n) - F6(m), ans = fr(I6, 6);
-      const ds = pick3(ans, [fr(-I6, 6), fr(F6(n), 6), `${G(n) - G(m)}`, `${f(n) - f(m)}`]); 
+      const ds = pick3(ans, [fr(-I6, 6), fr(F6(n), 6), `${G(n) - G(m)}`, `${f(n) - f(m)}`]);
       if (!ds) continue;
       const a0 = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a0, 0, `$${ans}$`);
       let Fs = ""; for (const [nu, de, s] of [[a, 3, "x^3"], [b, 2, "x^2"], [c, 1, "x"]]) Fs += cq(nu, de, s, Fs === "");
@@ -772,9 +733,6 @@ RM.gen({
     throw new Error("g-ma-defint: no valid question");
   }
 });
-
- 
-
 RM.gen({
   id: "g-ch-moles", s: "chem", t: "3.1.2", lv: 1,
   make(r) {
@@ -792,7 +750,7 @@ RM.gen({
       ["hydrogen chloride", "HCl", [["H", 1], ["Cl", 1]]], ["sulfur dioxide", "SO₂", [["S", 1], ["O", 2]]], ["ammonium chloride", "NH₄Cl", [["N", 1], ["H", 4], ["Cl", 1]]],
       ["ammonium nitrate", "NH₄NO₃", [["N", 2], ["H", 4], ["O", 3]]], ["ethanol", "C₂H₅OH", [["C", 2], ["H", 6], ["O", 1]]], ["glucose", "C₆H₁₂O₆", [["C", 6], ["H", 12], ["O", 6]]]];
     const mr = cp => Math.round(cp.reduce((s, [e, n]) => s + AR[e] * n, 0) * 10) / 10;
-    const wr = fo => Math.round(fo.replace(/[₀-₉()]/g, "").match(/[A-Z][a-z]?/g).reduce((s, e) => s + AR[e], 0) * 10) / 10; 
+    const wr = fo => Math.round(fo.replace(/[₀-₉()]/g, "").match(/[A-Z][a-z]?/g).reduce((s, e) => s + AR[e], 0) * 10) / 10;
     const s3 = x => { const v = Number(x.toPrecision(3)), pr = v.toExponential(2).split("e"), e = Number(pr[1]); if (e < -2 || e > 3) return `${pr[0]} × 10${e < 0 ? "⁻" : ""}${String(Math.abs(e)).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("")}`; return e >= 2 ? String(Math.round(v)) : v.toFixed(2 - e); };
     const half = x => { const e = Math.floor(Math.log10(Math.abs(x))), sc = Math.abs(x) / 10 ** (e - 2); return Math.abs(sc - Math.floor(sc) - 0.5) < 1e-6; };
     for (let k = 0; k < 500; k++) {
@@ -800,7 +758,7 @@ RM.gen({
       const mS = s3([0.05, 0.1, 0.125, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.5, 2, 2.5][ri(0, 12)] * M), m = Number(mS), n = m / M;
       if (half(n)) continue;
       const ans = s3(n) + " mol";
-      const ds = pick3(ans, [Mw !== M ? s3(m / Mw) : null, s3(m * M), s3(M / m), s3(n * 10)].map(z => z && z + " mol")); 
+      const ds = pick3(ans, [Mw !== M ? s3(m / Mw) : null, s3(m * M), s3(M / m), s3(n * 10)].map(z => z && z + " mol"));
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       const expr = C[2].map(([e, c]) => (c === 1 ? AR[e].toFixed(1) : `${c}(${AR[e].toFixed(1)})`)).join(" + ");
@@ -813,7 +771,6 @@ RM.gen({
     throw new Error("g-ch-moles: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ch-mass", s: "chem", t: "3.1.2", lv: 1,
   make(r) {
@@ -839,7 +796,7 @@ RM.gen({
       const n = [0.05, 0.1, 0.125, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.5, 2, 2.5][ri(0, 12)], nS = s3(n), m = n * M;
       if (half(m)) continue;
       const ans = s3(m) + " g";
-      const ds = pick3(ans, [Mw !== M ? s3(n * Mw) : null, s3(n / M), s3(M / n), s3(m / 10)].map(z => z && z + " g")); 
+      const ds = pick3(ans, [Mw !== M ? s3(n * Mw) : null, s3(n / M), s3(M / n), s3(m / 10)].map(z => z && z + " g"));
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       const expr = C[2].map(([e, c]) => (c === 1 ? AR[e].toFixed(1) : `${c}(${AR[e].toFixed(1)})`)).join(" + ");
@@ -852,7 +809,6 @@ RM.gen({
     throw new Error("g-ch-mass: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ch-titration", s: "chem", t: "3.1.2", lv: 2,
   make(r) {
@@ -865,11 +821,11 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const P = PR[ri(0, 3)], eq = `${P[0]} + ${P[1]} → ${P[2]} + H₂O`, unkBase = r() < 0.5, U = unkBase ? P[0] : P[1], K = unkBase ? P[1] : P[0];
       const Vf = [25, 20, 10][ri(0, 2)], T = ri(48, 120) / 4, c = [0.1, 0.2, 0.05, 0.15, 0.25][ri(0, 4)];
-      const inFlask = r() < 0.6, Vu = inFlask ? Vf : T, Vk = inFlask ? T : Vf;   
+      const inFlask = r() < 0.6, Vu = inFlask ? Vf : T, Vk = inFlask ? T : Vf;
       const cu = c * Vk / Vu, nk = c * Vk / 1000;
       if (half(cu)) continue;
       const unit = " mol dm⁻³", ans = s3(cu) + unit;
-      const ds = pick3(ans, [s3(c * Vu / Vk), s3(nk), s3(cu / 1000)].map(z => z + unit)); 
+      const ds = pick3(ans, [s3(c * Vu / Vk), s3(nk), s3(cu / 1000)].map(z => z + unit));
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       const VfS = Vf.toFixed(1), TS = T.toFixed(2);
@@ -885,7 +841,6 @@ RM.gen({
     throw new Error("g-ch-titration: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ch-yield", s: "chem", t: "3.1.2", lv: 2,
   make(r) {
@@ -896,7 +851,6 @@ RM.gen({
     const s3 = x => { const v = Number(x.toPrecision(3)), pr = v.toExponential(2).split("e"), e = Number(pr[1]); if (e < -2 || e > 3) return `${pr[0]} × 10${e < 0 ? "⁻" : ""}${String(Math.abs(e)).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("")}`; return e >= 2 ? String(Math.round(v)) : v.toFixed(2 - e); };
     const half = x => { const e = Math.floor(Math.log10(Math.abs(x))), sc = Math.abs(x) / 10 ** (e - 2); return Math.abs(sc - Math.floor(sc) - 0.5) < 1e-6; };
     const f4 = z => Number(z.toPrecision(4)), s4 = z => z.toPrecision(4);
-    
     const RX = [
       { eq: "CaCO₃ → CaO + CO₂", r: "CaCO₃", rc: [["Ca", 1], ["C", 1], ["O", 3]], p: "CaO", pc: [["Ca", 1], ["O", 1]], k: 1, ex: false },
       { eq: "2Mg + O₂ → 2MgO", r: "Mg", rc: [["Mg", 1]], p: "MgO", pc: [["Mg", 1], ["O", 1]], k: 1, ex: true },
@@ -912,9 +866,8 @@ RM.gen({
       const theo = mR / Mr * R.k * Mp, aS = s3(theo * ri(55, 95) / 100), act = Number(aS), yv = act / theo * 100;
       if (half(yv)) continue;
       const n4 = f4(mR / Mr), np4 = f4(n4 * R.k), t4 = f4(np4 * Mp);
-      if (s3(act / t4 * 100) !== s3(yv)) continue;      
+      if (s3(act / t4 * 100) !== s3(yv)) continue;
       const ans = s3(yv) + "%";
-      
       let over = 0;
       const cand = [R.k !== 1 ? act / (mR / Mr * Mp) * 100 : null, act / mR * 100, theo / act * 100, yv / 100, 100 - yv]
         .filter(z => z != null && !(z > 100 && over++ > 0));
@@ -932,14 +885,12 @@ RM.gen({
     throw new Error("g-ch-yield: no valid question");
   }
 });
-
 RM.gen({
   id: "g-ch-ram", s: "chem", t: "3.1.1", lv: 2,
   make(r) {
     const ri = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
     const pick3 = (ans, pool) => { const o = []; for (const d of pool) if (d != null && d !== ans && o.indexOf(d) < 0) o.push(d); return o.length >= 3 ? o.slice(0, 3) : null; };
     const sp = v => String(v).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("");
-    
     const r1 = (nm, dn) => { const q10 = 10 * nm, f = Math.floor(q10 / dn), rem = q10 - f * dn; return 2 * rem === dn ? null : ((2 * rem > dn ? f + 1 : f) / 10).toFixed(1); };
     for (let k = 0; k < 500; k++) {
       const m1 = ri(20, 90), m2 = m1 + ri(1, 2), pct = r() < 0.65;
@@ -949,7 +900,7 @@ RM.gen({
       const tot = a1 + a2, num = m1 * a1 + m2 * a2, ans = r1(num, tot);
       if (ans === null) continue;
       const sw = r1(m1 * a2 + m2 * a1, tot);
-      const ds = pick3(ans, [((m1 + m2) / 2).toFixed(1), sw, (a1 > a2 ? m1 : m2).toFixed(1), (a1 > a2 ? m2 : m1).toFixed(1)]); 
+      const ds = pick3(ans, [((m1 + m2) / 2).toFixed(1), sw, (a1 > a2 ? m1 : m2).toFixed(1), (a1 > a2 ? m2 : m1).toFixed(1)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       const exact = (num * 1000) % tot === 0, val = exact ? String(num / tot) : (num / tot).toFixed(3);
@@ -965,9 +916,6 @@ RM.gen({
     throw new Error("g-ch-ram: no valid question");
   }
 });
-
- 
-
 RM.gen({
   id: "g-fm-modulus", s: "further", t: "fp-complex", lv: 1,
   make(r) {
@@ -979,7 +927,7 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const T = TR[ri(0, TR.length - 1)], sw = r() < 0.5, p0 = sw ? T[1] : T[0], q0 = sw ? T[0] : T[1], c = T[2];
       const re = p0 * (r() < 0.5 ? -1 : 1), im = q0 * (r() < 0.5 ? -1 : 1), ans = `${c}`;
-      const ds = pick3(ans, [`${c * c}`, `${p0 + q0}`, `${re + im}`, `\\sqrt{${Math.abs(im * im - re * re)}}`]); 
+      const ds = pick3(ans, [`${c * c}`, `${p0 + q0}`, `${re + im}`, `\\sqrt{${Math.abs(im * im - re * re)}}`]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       return {
@@ -991,7 +939,6 @@ RM.gen({
     throw new Error("g-fm-modulus: no valid question");
   }
 });
-
 RM.gen({
   id: "g-fm-cmult", s: "further", t: "fp-complex", lv: 1,
   make(r) {
@@ -1003,7 +950,7 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const a1 = nz(), b1 = nz(), c1 = nz(), d1 = nz(), re = a1 * c1 - b1 * d1, im = a1 * d1 + b1 * c1;
       const ans = cx(re, im);
-      const ds = pick3(ans, [cx(a1 * c1 + b1 * d1, im), cx(a1 * c1, b1 * d1), cx(re, a1 * d1 - b1 * c1), cx(re, -im)]); 
+      const ds = pick3(ans, [cx(a1 * c1 + b1 * d1, im), cx(a1 * c1, b1 * d1), cx(re, a1 * d1 - b1 * c1), cx(re, -im)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       return {
@@ -1015,7 +962,6 @@ RM.gen({
     throw new Error("g-fm-cmult: no valid question");
   }
 });
-
 RM.gen({
   id: "g-fm-det", s: "further", t: "fp-matrices", lv: 1,
   make(r) {
@@ -1025,7 +971,7 @@ RM.gen({
     for (let k = 0; k < 500; k++) {
       const a1 = ri(-6, 9), b1 = ri(-6, 9), c1 = ri(-6, 9), d1 = ri(-6, 9), D = a1 * d1 - b1 * c1;
       if (D === 0 || a1 === 0 || d1 === 0) continue;
-      const ans = `${D}`, ds = pick3(ans, [a1 * d1 + b1 * c1, b1 * c1 - a1 * d1, a1 * c1 - b1 * d1, a1 * b1 - c1 * d1].map(String)); 
+      const ans = `${D}`, ds = pick3(ans, [a1 * d1 + b1 * c1, b1 * c1 - a1 * d1, a1 * c1 - b1 * d1, a1 * b1 - c1 * d1].map(String));
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       return {
@@ -1037,7 +983,6 @@ RM.gen({
     throw new Error("g-fm-det: no valid question");
   }
 });
-
 RM.gen({
   id: "g-fm-inventry", s: "further", t: "fp-matrices", lv: 2,
   make(r) {
@@ -1050,7 +995,7 @@ RM.gen({
       if (Math.abs(D) < 2 || Math.abs(D) > 6) continue;
       const i = ri(0, 1), j = ri(0, 1), M = [[a1, b1], [c1, d1]], adj = [[d1, -b1], [-c1, a1]];
       const ans = fr(adj[i][j], D);
-      const ds = pick3(ans, [fr(M[i][j], D), `${adj[i][j]}`, fr(-adj[i][j], D), fr(adj[j][i], D)]); 
+      const ds = pick3(ans, [fr(M[i][j], D), `${adj[i][j]}`, fr(-adj[i][j], D), fr(adj[j][i], D)]);
       if (!ds) continue;
       const a = ri(0, 3), o = ds.map(z => `$${z}$`); o.splice(a, 0, `$${ans}$`);
       return {
@@ -1062,7 +1007,6 @@ RM.gen({
     throw new Error("g-fm-inventry: no valid question");
   }
 });
-
 RM.gen({
   id: "g-fm-coalesce", s: "further", t: "fm-mom", lv: 2,
   make(r) {
@@ -1071,11 +1015,11 @@ RM.gen({
     const U = "\\text{ m s}^{-1}", nf = v => `${Math.round(v * 1000) / 1000}`;
     for (let k = 0; k < 500; k++) {
       const Mt = [2, 4, 5, 8, 10][ri(0, 4)], m1 = ri(1, Mt - 1), m2 = Mt - m1, u1 = ri(2, 9), opp = r() < 0.65;
-      const u2 = opp ? -ri(1, 8) : ri(1, u1 - 1), mom = m1 * u1 + m2 * u2;    
+      const u2 = opp ? -ri(1, 8) : ri(1, u1 - 1), mom = m1 * u1 + m2 * u2;
       if (mom === 0) continue;
       const v = mom / Mt, fm = z => `$${nf(z)}${U}$`, ans = fm(v);
-      const tidy = z => z != null && Math.abs(z * 1000 - Math.round(z * 1000)) < 1e-9;   
-      const ds = pick3(ans, [opp ? (m1 * u1 - m2 * u2) / Mt : null, -v, mom / m1, mom / m2, (u1 + u2) / 2].map(z => (tidy(z) ? fm(z) : null))); 
+      const tidy = z => z != null && Math.abs(z * 1000 - Math.round(z * 1000)) < 1e-9;
+      const ds = pick3(ans, [opp ? (m1 * u1 - m2 * u2) / Mt : null, -v, mom / m1, mom / m2, (u1 + u2) / 2].map(z => (tidy(z) ? fm(z) : null)));
       if (!ds) continue;
       const a = ri(0, 3), o = ds.slice(); o.splice(a, 0, ans);
       const PQ = `Particles P ($${m1}\\text{ kg}$) and Q ($${m2}\\text{ kg}$) move`, end = "Taking P's direction as positive, find the velocity of the combined particle.";
